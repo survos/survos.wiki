@@ -4,7 +4,7 @@
 ### 1-1. Listing SSH keys
 ```sh
 dokku ssh-keys:list
-# return: SHA256:bBx54JmGtu/yUgrfijuyUJG5ya4K9wkA6O7HAvPVsCA NAME="admin" SSHCOMMAND_ALLOWED_KEYS="no-agent-forwarding,no-user-rc,no-X11-forwarding,no-port-forwarding"
+# return: SHA256:$$$ NAME="admin" SSHCOMMAND_ALLOWED_KEYS="no-agent-forwarding,no-user-rc,no-X11-forwarding,no-port-forwarding"
 as you can see there is only 1 key with named 'admin'
 ```
 ### 1-2. Adding SSH keys
@@ -19,12 +19,12 @@ dokku ssh-keys:add KEY_NAME path/to/id_rsa.pub
 cat ~/.ssh/id_rsa.pub | ssh root@ssh.survos.com dokku ssh-keys:add NAME (I gave id_rsa.pub)
 # will prompt asking password which is:
 root@ssh.survos.com password:
-password: `xrcqKcpbFkXHfeCaJwjb`
+password: ###
 # testing on dokku server
 dokku ssh-keys:list
 # return 
-`SHA256:bBx54JmGtu/yUgrfijuyUJG5ya4K9wkA6O7HAvPVsCA NAME="admin" SSHCOMMAND_ALLOWED_KEYS="no-agent-forwarding,no-user-rc,no-X11-forwarding,no-port-forwarding"
-SHA256:kL23D90EfIEhFApdID/+gxYcBViDcDFbpQj24q0mMUw NAME="id_rsa.pub" SSHCOMMAND_ALLOWED_KEYS="no-agent-forwarding,no-user-rc,no-X11-forwarding,no-port-forwarding"`
+`SHA256:$$$ NAME="admin" SSHCOMMAND_ALLOWED_KEYS="no-agent-forwarding,no-user-rc,no-X11-forwarding,no-port-forwarding"
+SHA256:$$$ NAME="id_rsa.pub" SSHCOMMAND_ALLOWED_KEYS="no-agent-forwarding,no-user-rc,no-X11-forwarding,no-port-forwarding"`
 ```
 
 ## 2. Deploying an Application
