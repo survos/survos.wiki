@@ -31,20 +31,23 @@ SHA256:kL23D90EfIEhFApdID/+gxYcBViDcDFbpQj24q0mMUw NAME="id_rsa.pub" SSHCOMMAND_
 `Once you have configured Dokku with at least one user, you can deploy applications using git push. To quickly see Dokku deployment in action`
 ```sh
 # in this example I am using 
-https://github.com/survos/crawler-bundle-demo
+micro-datatables.git
 # clone project
-git clone https://github.com/survos/crawler-bundle-demo
-cd crawler-bundle-demo
-# add Procfile and nginx configs since its php
+git clone git@github.com:survos/micro-datatables.git
+cd micro-datatables
+```
+Add Procfile and nginx configs since its php see [initial setup ](https://github.com/survos/survos/wiki/Initial-setup#31-project-setup-create-procfile-and-nginxconf-for-64-demo-project)
+```sh
 git status
 # return
 	Procfile
 	fpm_custom.conf
 	heroku-nginx.conf
 # add git remote
-git remote add dokku dokku@ssh.survos.com:crawler.survos.com
+git remote add dokku dokku@ssh.survos.com:micro-datatables
 # commit 
 git add . && git commit -m "dokku"
 # push
 git push dokku main
+# https://micro-datatables.survos.com/ is online
 ```
