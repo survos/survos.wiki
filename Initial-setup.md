@@ -20,7 +20,7 @@ ssh-keygen -R <host>
 ssh-keygen -R ssh.survos.com 
 # after that get ssh key auth
 ssh-copy-id root@ssh.survos.com
-passwod: xrcqKcpbFkXHfeCaJwjb
+passwod: ####
 ```
 # DOKKU
 ## 1. Installing the latest stable version 
