@@ -51,3 +51,26 @@ git add . && git commit -m "dokku"
 git push dokku main
 # https://micro-datatables.survos.com/ is online
 ```
+## 3. Persistent volumes
+The preferred method to mount external containers to a Dokku managed container, is to use the Dokku storage plugin.
+```sh
+storage:ensure-directory [--chown option] <directory>  # Creates a persistent storage directory in the recommended storage path
+storage:list <app> [--format text|json]                # List bind mounts for app's container(s) (host:container)
+storage:mount <app> <host-dir:container-dir>           # Create a new bind mount
+storage:report [<app>] [<flag>]                        # Displays a checks report for one or more apps
+storage:unmount <app> <host-dir:container-dir>         # Remove an existing bind mount
+```
+### For example
+On dt-demo project
+```sh
+# check storage list
+dokku storage:list dt-demo
+# add cache volume
+dokku storage:mount dt-demo /mnt/volume-1/project-data/:/app/public/media/cache
+# you can check
+dokku storage:report dt-demo
+=====> dt-demo storage information
+       Storage build mounts:
+       Storage deploy mounts:         -v /mnt/volume-1/project-data/:/app/public/media/cache
+       Storage run mounts:            -v /mnt/volume-1/project-data/:/app/public/media/cache
+```
