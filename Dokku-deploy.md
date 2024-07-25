@@ -75,7 +75,7 @@ dokku storage:report dt-demo
        Storage run mounts:            -v /mnt/volume-1/project-data/:/app/public/media/cache
 ```
 # Creating storage directories[¶](https://dokku.com/docs/advanced-usage/persistent-storage/#creating-storage-directories) 
-A storage directory can be created with the storage:ensure-directory command. This command will create a subdirectory in the recommended /var/lib/dokku/data/storage path - created during Dokku installation - and prepare it for use with an app.
+A storage directory can be created with the storage:ensure-directory command. This command will create a subdirectory - and prepare it for use with an app.
 ```
-[Shell](https://dokku.com/docs/advanced-usage/persistent-storage/#__tabbed_3_1)
+dokku storage:ensure-directory mus
 ```
