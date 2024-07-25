@@ -79,3 +79,8 @@ A storage directory can be created with the storage:ensure-directory command. Th
 ```
 dokku storage:ensure-directory mus
 ```
+But its not working sometimes. Use this if not working
+```
+chown -R 32767:32767 /mnt/volume-1/project-data
+```
+
