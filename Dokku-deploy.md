@@ -64,7 +64,8 @@ storage:unmount <app> <host-dir:container-dir>         # Remove an existing bind
 On dt-demo project
 ```sh
 # check storage list
-dokku storage:list dt-demo
+dokku storage:list 
+
 # add cache volume
 dokku storage:mount dt-demo /mnt/volume-1/project-data/:/app/public/media/cache
 # you can check
@@ -77,10 +78,11 @@ dokku storage:report dt-demo
 # Creating storage directories[¶](https://dokku.com/docs/advanced-usage/persistent-storage/#creating-storage-directories) 
 A storage directory can be created with the storage:ensure-directory command. This command will create a subdirectory - and prepare it for use with an app.
 ```
-dokku storage:ensure-directory mus
+dokku storage:mount  /mnt/volume-1/project-data/omarexpo/cache:/app/public/media/cache
+dokku storage:ensure-directory omarexpo
 ```
 But its not working sometimes. Use this if not working
 ```
-chown -R 32767:32767 /mnt/volume-1/project-data
+chown -R 32767:32767 /mnt/volume-1/project-data/omarexpo
 ```
 
