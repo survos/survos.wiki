@@ -79,10 +79,14 @@ dokku storage:report dt-demo
 A storage directory can be created with the storage:ensure-directory command. This command will create a subdirectory - and prepare it for use with an app.
 ```
 dokku storage:mount  /mnt/volume-1/project-data/omarexpo/cache:/app/public/media/cache
-dokku storage:ensure-directory omarexpo
+
+dokku storage:mount  /mnt/volume-1/project-data/musdig/data:/app/data
+
+dokku storage:ensure-directory musdig
 ```
-But its not working sometimes. Use this if not working
+But its not working sometimes. Use this if not working, log in as root
 ```
-chown -R 32767:32767 /mnt/volume-1/project-data/omarexpo
+ssh root@dokku.survos.com
+chown -R 32767:32767 /mnt/volume-1/project-data/musdig
 ```
 
