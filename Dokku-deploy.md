@@ -67,7 +67,7 @@ On dt-demo project
 dokku storage:list 
 
 # add cache volume
-dokku storage:mount dt-demo /mnt/volume-1/project-data/:/app/public/media/cache
+dokku storage:mount pgsc /mnt/volume-1/project-data/:/app/public/media/cache
 # you can check
 dokku storage:report dt-demo
 =====> dt-demo storage information
@@ -78,15 +78,15 @@ dokku storage:report dt-demo
 # Creating storage directories[¶](https://dokku.com/docs/advanced-usage/persistent-storage/#creating-storage-directories) 
 A storage directory can be created with the storage:ensure-directory command. This command will create a subdirectory - and prepare it for use with an app.
 ```
-dokku storage:mount  /mnt/volume-1/project-data/omarexpo/cache:/app/public/media/cache
+dokku storage:mount  /mnt/volume-1/project-data/pgsc/cache:/app/public/media/cache
 
-dokku storage:mount  /mnt/volume-1/project-data/musdig/data:/app/data
+dokku storage:mount  /mnt/volume-1/project-data/pgsc/uploads:/app/public/uploads
 
-dokku storage:ensure-directory musdig
+dokku storage:ensure-directory pgsc
 ```
 But its not working sometimes. Use this if not working, log in as root
 ```
 ssh root@dokku.survos.com
-chown -R 32767:32767 /mnt/volume-1/project-data/musdig
+chown -R 32767:32767 /mnt/volume-1/project-data/pgsc
 ```
 
