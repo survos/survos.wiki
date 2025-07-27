@@ -10,6 +10,11 @@ docker run -d --hostname my-rabbit --name my-rabbit -p 15672:15672 -p 5672:5672 
 ```
 # Add VHost
 ## 1. Exec into rabbitmq docker
+## 1.1 Simple way
+```
+curl -u admin:surv0s -X DELETE   http://ssh.survos.com:15672/api/vhosts/new_vhost # delete vhosts named new_vhost
+curl -u admin:surv0s -X PUT   http://ssh.survos.com:15672/api/vhosts/new_vhost # add vhosts named new_vhost
+```
 ```
 docker exec -it my-rabbit /bin/bash
 ```
