@@ -66,6 +66,12 @@ On dt-demo project
 # check storage list
 dokku storage:list 
 
+# add data volume
+dokku storage:mount md /mnt/volume-1/project-data/musdig/data:/app/data
+
+# from local dir showcase, project show
+dokku storage:mount /mnt/volume-1/project-data/show/data:/app/data
+
 # add cache volume
 dokku storage:mount pgsc /mnt/volume-1/project-data/:/app/public/media/cache
 # you can check
